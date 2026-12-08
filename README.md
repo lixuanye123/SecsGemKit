@@ -181,9 +181,9 @@ await eqp.EventPostAsync(ceid: 11);                              // 一行上报
 - 🌐 **产品官网 / 详情落地页**：[https://lixuanye123.github.io/secsgemkit/](https://lixuanye123.github.io/secsgemkit/)
 - 📦 **免费 Trial 下载（GitHub Releases）**：[https://github.com/lixuanye123/SecsGemKit/releases](https://github.com/lixuanye123/SecsGemKit/releases)
 - 💬 **技术评估提问（GitHub Issues）**：[https://github.com/lixuanye123/SecsGemKit/issues](https://github.com/lixuanye123/SecsGemKit/issues)
-- 🛒 **闲鱼官方担保交易**：`[待补充闲鱼商品链接]`
-- 📱 **商务 / 技术咨询微信**：`[待补充微信号]`（请备注“SecsGemKit + 机型/框架”）
-- 📧 **商务与企业开票邮箱**：`[待补充商务邮箱]`
+- 🛒 **闲鱼官方担保交易**：[闲鱼商品直达（SecsGemKit 2.0）](https://www.goofish.com/item?id=1101725495853)
+- 📱 **商务 / 技术咨询微信**：`ouoKami_Sama`（请备注“SecsGemKit + 机型/框架”）
+- 📧 **商务与企业开票邮箱**：`1224846840@qq.com` / `lixuanye777@gmail.com`
 
 ---
 

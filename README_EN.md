@@ -167,6 +167,6 @@ See [`examples/`](examples/README.md) (including `Microsoft.Extensions.Hosting` 
 - 🌐 **Product Homepage**: [https://lixuanye123.github.io/secsgemkit/](https://lixuanye123.github.io/secsgemkit/)
 - 📦 **Free Trial Downloads (GitHub Releases)**: [https://github.com/lixuanye123/SecsGemKit/releases](https://github.com/lixuanye123/SecsGemKit/releases)
 - 💬 **Technical Questions & Evaluation Feedback**: [https://github.com/lixuanye123/SecsGemKit/issues](https://github.com/lixuanye123/SecsGemKit/issues)
-- 🛒 **Xianyu Store (China Escrow)**: `[Xianyu listing URL TBD]`
-- 📱 **WeChat**: `[WeChat ID TBD]` (note: "SecsGemKit + framework/tool")
-- 📧 **Business & Invoicing Email**: `[Business email TBD]`
+- 🛒 **Xianyu Store (China Escrow)**: [Xianyu Product Listing](https://www.goofish.com/item?id=1101725495853)
+- 📱 **WeChat**: `ouoKami_Sama` (note: "SecsGemKit + framework/tool")
+- 📧 **Business & Invoicing Email**: `lixuanye777@gmail.com` / `1224846840@qq.com`

@@ -72,7 +72,7 @@ pip install -r tools/interop/requirements.txt
 
 ```text
 # Framework-dependent Trial package (requires .NET 10 Desktop Runtime x64 for WinForms demos; core libs run on .NET 4.8 ~ .NET 10)
-af87cd46f97b04343c2011d9a8bf3d171d5030f1aa68fdb011cd132266b30362  SecsGemKit-Trial-2.0.0.zip
+bc2244dc9ee4b5536dd3220fe1a9db744b5f82f182e615a53c9ef60d5be553fa  SecsGemKit-Trial-2.0.0.zip
 
 # Self-contained Trial package (optional, if uploaded)
 <REPLACE_WITH_SELF_CONTAINED_ZIP_SHA256>                          SecsGemKit-Trial-2.0.0-win-x64.zip
@@ -89,4 +89,6 @@ Get-FileHash .\SecsGemKit-Trial-2.0.0.zip -Algorithm SHA256
 需要无时间限制的正式商业源码版（标准版 / `.NET 4.8` 纯自研专业版 / 双引擎旗舰版）或无限制商业二进制 SDK，支持先测后买与企业开票，请访问：
 - 产品主页 / Homepage: https://lixuanye123.github.io/secsgemkit/
 - GitHub Issues: https://github.com/lixuanye123/SecsGemKit/issues
-- 闲鱼 / 微信 / 邮箱: `[待补充联系方式]`
+- 闲鱼 / Xianyu: https://www.goofish.com/item?id=1101725495853
+- 微信 / WeChat: `ouoKami_Sama`
+- 邮箱 / Email: `1224846840@qq.com` / `lixuanye777@gmail.com`
