@@ -1,0 +1,7 @@
+ID,名称,TYPE,CLASS,初始值,单位,callback
+100,LotCount,U4,SV,0,pcs,0
+101,CurrentRecipe,A,SV,SAMPLE,,0
+102,ChamberTemp,F4,SV,25.0,C,0
+103,ControlState,A,SV,EquipmentOffline,,0
+200,ProcessState,U4,SV,0,,0
+201,LotId,A,DV,LOT-001,,0

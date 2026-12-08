@@ -1,0 +1,3 @@
+CCODE,名称,TYPE,默认值
+1,Temperature,U4,250
+2,Pressure,F4,1.5

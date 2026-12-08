@@ -1,0 +1,66 @@
+SecsGemKit (Secs.Equipment) 2.0.0 — Trial Evaluation License Agreement
+
+Copyright (c) 2026 SecsGemKit. All rights reserved.
+
+Notice of Prevailing Version:
+This agreement is provided in both English (LICENSE-TRIAL.txt) and Simplified
+Chinese (LICENSE-TRIAL.zh-CN.txt). In the event of any discrepancy or ambiguity,
+the Simplified Chinese version (LICENSE-TRIAL.zh-CN.txt) shall prevail.
+
+1. Scope of Evaluation License
+Subject to compliance with all terms of this Agreement, SecsGemKit ("Licensor")
+grants you a free, non-exclusive, non-transferable, non-sublicensable, limited
+license to use this Trial Evaluation Package (including prebuilt demo binaries,
+Trial DLLs/NuGet packages, integration examples, interop scripts, and
+documentation) strictly for the following non-production purposes:
+- Internal functional verification of HSMS/SECS-II, SEMI E30 GEM, SEMI E41, and
+  GEM300 (E87/E40/E94) protocol behavior across .NET Framework 4.8 / .NET 8 /
+  .NET 10;
+- Lab integration testing, third-party host interoperability validation (e.g.,
+  Python secsgem), demonstrations, and Factory Acceptance Test (FAT)
+  pre-evaluation;
+- Internal proof-of-concept (PoC) evaluation prior to purchasing a commercial
+  source or binary SDK license.
+
+2. Evaluation Technical Limitation
+Assemblies and demo executables in this Trial package enforce a compile-time
+30-minute monotonic session runtime limit starting upon first CommEnable or
+HSMS Selected state within a process. Upon reaching 30 minutes, active HSMS
+connections are gracefully disconnected and subsequent reconnects/sends in the
+same process are rejected. Restarting the process starts a fresh 30-minute
+evaluation session.
+
+3. Strict Prohibitions
+You may NOT:
+- Deploy or ship any Trial assemblies, NuGet packages, or demo tools onto any
+  production equipment, manufacturing line, customer delivery, or commercial
+  service;
+- Reverse engineer, decompile, disassemble, patch, or attempt to bypass, extend,
+  or remove the 30-minute evaluation limit;
+- Resell, rent, sublicense, repackage, or redistribute the Trial assemblies or
+  package as a standalone library or competing developer product (sharing the
+  official GitHub Releases download link internally for team evaluation is
+  permitted);
+- Remove or alter any copyright notice, license file, AssemblyMetadata tag, or
+  third-party notice.
+
+4. Commercial Licensing
+To deploy on production equipment or obtain unrestricted commercial source code
+or binary SDK packages (one-time buyout, no dongle, unlimited equipment
+deployments), please contact SecsGemKit through the official product homepage.
+
+5. Third-Party Components and Disclaimer
+Standard Microsoft .NET packages and (in Dual evaluation builds targeting
+.NET 8/10) the MIT-licensed Secs4Net 3.1.0 NuGet package are documented in
+DEPENDENCIES.md.
+
+THIS TRIAL SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR FAB/EAP
+DIALECT, OR FORMAL SEMI COMPLIANCE CERTIFICATION. IN NO EVENT SHALL THE
+LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES ARISING OUT OF THE USE OF THIS TRIAL SOFTWARE.
+
+6. Governing Law
+This Agreement is governed by the laws of the People's Republic of China
+(excluding conflict-of-law rules). Any unresolved dispute shall be submitted to
+the competent People's Court at the domicile of the Licensor.

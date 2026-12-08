@@ -1,0 +1,7 @@
+CEID,英文名,描述
+1,ControlStateOffline,equipment went offline
+2,ControlStateLocal,equipment went local
+3,ControlStateRemote,equipment went remote
+10,ProcessStateChange,process state changed
+11,LotStart,lot processing started
+12,LotComplete,lot processing completed
