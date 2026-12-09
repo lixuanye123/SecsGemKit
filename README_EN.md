@@ -53,15 +53,14 @@ Countless semiconductor, solar/PV, flat-panel display, and automated assembly to
 
 Try before you buy on your own Windows workstation:
 
-1. **Download the Trial Package**: Grab **`SecsGemKit-Trial-2.0.0.zip`** (and `.sha256`) from [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) and extract it.
-2. **Run the 8-Step Local Acceptance Loop**: Double-click `start-demo.bat` (requires [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0) for framework-dependent builds, or use a self-contained Trial build):
-   - Launches **EquipmentDemo** (Passive `127.0.0.1:5000`) and **HostSimulator** (Active) side by side.
-   - Click the **8-Step Acceptance** button in `HostSimulator` to automatically verify HSMS Select → S1F13/F14 → Offline/Local command rejection + SV readback → Remote command acceptance → `S6F11` event report → disconnect/reconnect recovery (**8/8 PASS**).
+1. **Download the Trial Package**: Grab **`SecsGemKit-Trial-2.0.0-win-x64.zip`** (**recommended zero-install self-contained package**, or the lightweight `SecsGemKit-Trial-2.0.0.zip`) from [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) and extract it.
+2. **Run the 8-Step Local Acceptance Loop & Export HTML Report**: Double-click `start-demo.bat`:
+   - Launches **EquipmentDemo** (Passive `127.0.0.1:5000`) and **HostSimulator** (Active) side by side (High-DPI responsive 100%–175%).
+   - Click the **8-Step Acceptance** button in `HostSimulator` to automatically verify HSMS Select → S1F13/F14 → Offline/Local command rejection + SV readback → Remote command acceptance → `S6F11` event report → disconnect/reconnect recovery (**8/8 PASS**), then click **Export HTML Report** to save a shareable report under `reports/`.
 3. **Reproduce Independent Python `secsgem` Interop & `.NET 4.8` Execution**:
    ```powershell
-   # Independent third-party Python secsgem v0.3.0 host interoperability (15/15 PASS)
-   pip install -r tools/interop/requirements.txt
-   .\tools\interop\run-interop.ps1
+   # One-click independent third-party Python secsgem v0.3.0 host interop (15/15 PASS + HTML report)
+   .\tools\interop\run-interop.bat
 
    # Compile & run zero-dependency .NET Framework 4.8 loopback sample against lib/net48/
    dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release

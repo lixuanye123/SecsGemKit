@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Implemented complete SEMI E37 (HSMS-SS) native TCP transport engine (`HsmsEngine`) with Passive/Active loops, native single-session protection (`SelectStatus=3` without reflection), `Select`/`Deselect`/`Linktest`/`Separate`/`Reject` control transactions, `T3`/`T5`/`T6`/`T7`/`T8` timeouts, `S9F1` DeviceId mismatch checking on all primary messages (`S!=9`), `SxF0` / `S9Fx` transaction aborting, and immediate socket release on `StopAsync`.
 - **Full `.NET Framework 4.8` & `.NET Standard 2.0` Multi-Targeting**:
   - All 5 core libraries (`Secs.Hsms`, `Secs.Gem`, `Secs.Gem300`, `Secs.Equipment`, `Secs.Equipment.Hosting`) now multi-target **`netstandard2.0;net48;net8.0;net10.0`** with full Chinese XML IntelliSense docs and 0 warnings under `ContinuousIntegrationBuild=true`.
-  - Added runnable `.NET Framework 4.8` sample `samples/Net48QuickStart` (verified live on Windows `.NET Framework 4.8.9363.0`).
+  - Added runnable `.NET Framework 4.8` sample `examples/Net48QuickStart` (verified live on Windows `.NET Framework 4.8.9363.0`).
 - **Dual-Engine Coexistence & Separate Commercial Packaging (`Dual` / `Native` / `Secs4Net`)**:
   - Added `HsmsTransport` enum (`Native` = built-in `Secs.Hsms` on all 4 TFMs; `Secs4Net` = optional `Secs4Net [3.1.0]` + `Secs4NetInternals` on `net8.0;net10.0`) selectable via `SecsGemOptions.Transport`, `EquipmentDemo` UI dropdown, `--transport` CLI flag, and MSBuild flags (`SecsGemIncludeSecs4Net` / `SecsGemDefaultTransport`).
   - Upgraded `pack-release.ps1` and `pack-sdk.ps1` with `-Edition Dual|Native|Secs4Net` so pure zero-`Secs4Net` (`Native`, 0 `Secs4Net.dll`) and dual-engine (`Dual` / `Secs4Net`) editions can be packaged cleanly as separate commercial deliverables.
@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added root `Directory.Build.props` (`Deterministic=true`, `TreatWarningsAsErrors` when `ContinuousIntegrationBuild=true`) and `.editorconfig` (Reliability & Performance analyzers fixed with 0 warnings); upgraded `.github/workflows/ci.yml` with Release build, coverage summary, Windows Python `secsgem` interop, 5-minute soak smoke test, and release pack hygiene audit.
 - **Standard `*Async` APIs, `ILogger`, and Generic Host (`src/Secs.Equipment.Hosting`)**:
   - Added `*Async(..., CancellationToken = default)` overloads to all `Task`-returning methods on `SecsEquipment` while preserving legacy signatures (`[EditorBrowsable(EditorBrowsableState.Never)]`) for zero breaking changes.
-  - Added `SecsGemOptions.Logger` (`Microsoft.Extensions.Logging.ILogger?` via `[LoggerMessage]`) and `services.AddSecsEquipment(...)` (`SecsEquipmentHostedService`), demonstrated in `samples/QuickStart --host`.
+  - Added `SecsGemOptions.Logger` (`Microsoft.Extensions.Logging.ILogger?` via `[LoggerMessage]`) and `services.AddSecsEquipment(...)` (`SecsEquipmentHostedService`), demonstrated in `examples/QuickStart --host`.
 - **SEMI E5 Stream 9 Completion (`S9F9` & `S9F13`)**:
   - Added `S9F9` on T3 timeout with 10-byte `SHEAD` (`SendS9F9OnT3Timeout`, default `true`) and `S9F13` on `S7F1→S7F3` / `S2F39→S2F33` / `S6F5→S6F11` conversation timeout (`ConversationTimeout`, default 45 s) with automatic grant release; upgraded `GEM能力声明.md` Error Messages to **实现**.
 - **PLC Handbook Chapter & Visuals**:
@@ -66,7 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Samples & Local Verification Tools (`.NET 10`)**:
   - `samples/EquipmentDemo`: WinForms equipment simulator split cleanly by module (`MainForm.Connection.cs`, `MainForm.Variables.cs`, `MainForm.Events.cs`, `MainForm.Recipe.cs`, `MainForm.RemoteCommand.cs`, `MainForm.Gem300.cs`, `MainForm.Shell.cs`), plus `PlcGemBridge.cs` (Siemens S7 DB100/DB101 & Beckhoff TwinCAT ADS struct bridge templates with optional in-memory simulation toggle) and `--headless` / `--minimized` startup options.
   - `samples/HostSimulator`: WinForms active host tester with independent HSMS / GEM Comm / Control State lamps, one-click 8-step acceptance loop, and manual `S2F25` / `S2F21` / `S2F41` controls.
-  - `samples/QuickStart`: minimal three-layer machine integration template (`SampleMachineAdapter` + `config/ModelA/`).
+  - `examples/QuickStart`: minimal three-layer machine integration template (`SampleMachineAdapter` + `config/ModelA/`).
   - `tools/interop/`: independent third-party Python `secsgem` host interoperability verifier (`host_interop.py` + `run-interop.ps1`), verified 14/14 PASS against `secsgem 0.3.0`.
 - **Automated Tests & Documentation**:
   - 76 automated loopback unit tests (`Secs.Gem.Tests` 68 + `Secs.Gem300.Tests` 8), including automated doc-consistency checks (`Readme_sf_table_is_fully_covered`, `Gem_capability_statement_implemented_items_are_backed_by_sf_matrix`), `Secs4Net_internals_are_resolvable`, E30 state model & auto `S6F11` transition tests, and `FileSpoolStore` restart-persistence test.

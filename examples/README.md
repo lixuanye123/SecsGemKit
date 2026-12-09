@@ -8,7 +8,7 @@
 
 ## 如何编译运行
 
-本公开仓库不包含二进制 DLL 与核心源码。请先从 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0.zip`** 并解压：
+本公开仓库不包含二进制 DLL 与核心源码。请先从 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0-win-x64.zip`**（免装环境完整包）或 **`SecsGemKit-Trial-2.0.0.zip`**（轻量包）并解压：
 
 1. 直接在解压后的 `SecsGemKit-Trial-2.0.0/` 目录中运行自带的 `examples/Net48QuickStart` 与 `examples/QuickStart`（已配齐 `lib/` 与 `nuget/`）：
    ```powershell

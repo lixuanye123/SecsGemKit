@@ -1,13 +1,16 @@
 // SecsGemKit 2.0 — Copyright (c) 2026 SecsGemKit. Licensed to Trial Evaluation User (TRIAL). See LICENSE-TRIAL.txt.
 
-// 最小三层接入示例：对应《开发手册》第 8 章。
+// 最小三层接入示例：对应docs/开发手册.md 第 8 章。
 // 架构拆分为：会话层（Secs.Gem.SecsSession） -> 状态机与协议层（Secs.Equipment / GemController） -> 业务模块（SampleMachineAdapter）+ 机型字典（config/ModelA）。
 // 新增机型时，只需新增一套 config/<ModelName>/*.csv 和一个业务模块类，无需复制任何 HSMS/GEM 握手代码。
 //
 // 运行方式：
-//   1. 交互控制台模式：dotnet run --project samples/QuickStart
-//   2. Generic Host + DI + ILogger 模式：dotnet run --project samples/QuickStart -- --host
+//   1. 交互控制台模式：dotnet run --project examples/QuickStart
+//   2. Generic Host + DI + ILogger 模式：dotnet run --project examples/QuickStart -- --host
 // 然后运行配套的 HostSimulator（默认主动连接 127.0.0.1:5000，DeviceId 0）即可完成联调与验收。
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -15,6 +18,16 @@ using QuickStart;
 using Secs.Equipment;
 using Secs.Equipment.Hosting;
 using Secs.Gem;
+
+try
+{
+    Console.OutputEncoding = Encoding.UTF8;
+}
+catch
+{
+}
+
+PrintRuntimeAndEditionBanner();
 
 var useHost = args.Any(static a => a.Equals("--host", StringComparison.OrdinalIgnoreCase));
 var modelName = args.FirstOrDefault(static a => !a.StartsWith('-')) ?? "ModelA";
@@ -121,3 +134,18 @@ static void ConfigureOptions(SecsGemOptions options)
 static char NextKey() => char.ToLowerInvariant(Console.IsInputRedirected
     ? (Console.ReadLine() is { Length: > 0 } line ? line[0] : 'q')
     : Console.ReadKey(intercept: true).KeyChar);
+
+static void PrintRuntimeAndEditionBanner()
+{
+    var metas = typeof(SecsEquipment).Assembly
+        .GetCustomAttributes<AssemblyMetadataAttribute>()
+        .ToDictionary(static m => m.Key, static m => m.Value ?? "", StringComparer.Ordinal);
+    var edition = metas.TryGetValue("Edition", out var ed) && !string.IsNullOrEmpty(ed)
+        ? (metas.TryGetValue("TrialMinutes", out var mins) && !string.IsNullOrEmpty(mins)
+            ? $"{ed} ({mins} min monotonic per-process limit)"
+            : ed)
+        : "Commercial (Unlimited)";
+
+    Console.WriteLine($"[QuickStart] Runtime: {RuntimeInformation.FrameworkDescription}");
+    Console.WriteLine($"[QuickStart] SecsGemKit Edition: {edition}");
+}

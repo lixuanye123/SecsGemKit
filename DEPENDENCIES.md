@@ -1,6 +1,9 @@
+> **评估包说明**：文中提及的 src/、	ests/ 目录对应正式商业源码版的内部模块划分；当前 Trial 评估包已将其编译为 lib/ 与 
+uget/ 下的多目标程序集供直接引用测试。
+
 # 运行环境与第三方依赖清单（DEPENDENCIES）
 
-`SecsGemKit 2.0.0` 采用**双引擎共存架构**，同时提供三种商业打包形态（通过 `pack-release.ps1 -Edition Dual|Native|Secs4Net` 或 `pack-sdk.ps1 -Edition ...` 分别交付）：
+`SecsGemKit 2.0.0` 采用**双引擎共存架构**，同时提供三种商业打包形态：
 
 | 发行形态（`-Edition`） | 内置传输引擎 | 支持目标框架（核心 5 库） | 是否包含 `Secs4Net.dll` | 适用场景 |
 | --- | --- | --- | --- | --- |
@@ -16,7 +19,7 @@
 
 | 场景 | 必需环境 | 说明 |
 | --- | --- | --- |
-| **直接接入 `.NET Framework 4.8` 老设备上位机** | **Windows 7 SP1 / 10 / 11 + .NET Framework 4.8** | 直接引用核心库 `net48`（或 `netstandard2.0`）目标，零 `.NET 8/10` 运行时依赖；见 `samples/Net48QuickStart` |
+| **直接接入 `.NET Framework 4.8` 老设备上位机** | **Windows 7 SP1 / 10 / 11 + .NET Framework 4.8** | 直接引用核心库 `net48`（或 `netstandard2.0`）目标，零 `.NET 8/10` 运行时依赖；见 `examples/Net48QuickStart` |
 | 直接运行本机双端 WinForms 演示闭环（`start-demo.bat`） | **Windows 10/11 + .NET 10 Desktop Runtime (x64)** | 运行 `demo/EquipmentDemo` 与 `demo/HostSimulator`（`net10.0-windows`） |
 | 编译全量源码、运行 `net48` + `net10.0` 单元测试、二次开发 | **.NET 10 SDK** | 5 个核心库同时输出 `netstandard2.0;net48;net8.0;net10.0`；Visual Studio 2022/2026、Rider、VS Code 或 `dotnet` CLI 均可 |
 | Linux 部署核心库 | **.NET 10 Runtime**（存量项目兼容 .NET 8 Runtime） | 5 个核心库与 `QuickStart` 均支持 Linux；`net48` 目标在 Linux 下可通过 `Microsoft.NETFramework.ReferenceAssemblies.net48` 交叉编译 |
@@ -56,7 +59,7 @@
 
 - **默认自研引擎（`HsmsTransport.Native`）**：直接驱动 `src/Secs.Hsms/HsmsEngine.cs`，**零反射**、直接持有原生 `Socket` 句柄，支持单会话 `SelectStatus=3` 拒绝、立即释放监听端口、对所有主消息（含 `F=1`）执行 `S9F1` DeviceId 校验，在 `.NET Framework 4.8` / `.NET Standard 2.0` / `.NET 8` / `.NET 10` 上行为完全一致。
 - **可选 `Secs4Net` 引擎（`HsmsTransport.Secs4Net`，仅 `Dual` / `Secs4Net` 版 `.NET 8/10`）**：集中封装在 `src/Secs.Gem/Secs4NetTransport.cs` 与 `src/Secs.Gem/Secs4NetInternals.cs`（使用 `SECSGEM_INCLUDE_SECS4NET` 条件编译开关隔离）。保留精确版本锁定 `[3.1.0]`、反射降级防护与 `SessionTests.Secs4Net_internals_are_resolvable` 升级预警测试；在 `.NET Framework 4.8` 或 `Native` 版中尝试选用 `HsmsTransport.Secs4Net` 将明确抛出 `PlatformNotSupportedException`。
-- **`.NET Framework 4.8` 宿主注意事项**：如果将本库嵌入 `.NET Framework 4.8` 类库/插件或单元测试工程（非 Exe），请在宿主 `.csproj` 中开启 `<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>` 与 `<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>`（Exe 工程 MSBuild 默认已自动生成，如 `samples/Net48QuickStart`）。
+- **`.NET Framework 4.8` 宿主注意事项**：如果将本库嵌入 `.NET Framework 4.8` 类库/插件或单元测试工程（非 Exe），请在宿主 `.csproj` 中开启 `<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>` 与 `<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>`（Exe 工程 MSBuild 默认已自动生成，如 `examples/Net48QuickStart`）。
 
 ---
 
@@ -66,7 +69,7 @@
 
 - `src/Secs.Hsms/`（2.0 全新自研零第三方 SECS 依赖引擎）
 - `src/Secs.Gem/`、`src/Secs.Gem300/`、`src/Secs.Equipment/`、`src/Secs.Equipment.Hosting/`
-- `samples/Net48QuickStart/`、`samples/EquipmentDemo/`、`samples/HostSimulator/`、`samples/QuickStart/`、`samples/PlcBridge/`
+- `examples/Net48QuickStart/`、`samples/EquipmentDemo/`、`samples/HostSimulator/`、`examples/QuickStart/`、`samples/PlcBridge/`
 - `tests/Secs.Hsms.Tests/`、`tests/Secs.Gem.Tests/`、`tests/Secs.Gem300.Tests/`、`tests/PlcBridge.Tests/`
 - `tools/interop/`、`tools/soak/`
 - `templates/csv/`（及发行包内 `config/`）

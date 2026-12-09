@@ -53,15 +53,14 @@
 
 您可以直接下载免费评估包在本机完整跑通，**先实测再决定**：
 
-1. **下载免费评估包**：前往 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0.zip`** 并核对 `.sha256` 校验码后解压。
-2. **双击 `start-demo.bat` 跑通 8 步闭环**（Windows 10/11 需 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0)，或下载自包含包免装运行时）：
-   - 自动并排启动左侧 **设备模拟端（`EquipmentDemo`）** 与右侧 **主机测试端（`HostSimulator`）**；
-   - 在右侧点击 **`▶ 一键执行 8 步验收闭环`**，30 秒内自动完成 HSMS Select → S1F13 → Offline/Local 拒令回读 → Remote 接令 → `S6F11` 事件上报 → 断线重连恢复（**8/8 全绿通过**）。
+1. **下载免费评估包**：前往 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0-win-x64.zip`**（**推荐，内置完整运行时，免装任何环境双击即跑**；已装 `.NET 10 Desktop Runtime` 也可下载轻量包 `SecsGemKit-Trial-2.0.0.zip`）并解压。
+2. **双击 `start-demo.bat` 跑通 8 步闭环并导出 HTML 报告**：
+   - 自动并排启动左侧 **设备模拟端（`EquipmentDemo`）** 与右侧 **主机测试端（`HostSimulator`）**（自适应 100%~175% 高分屏缩放）；
+   - 在右侧点击 **`▶ 一键执行 8 步验收闭环`**，30 秒内自动完成 HSMS Select → S1F13 → Offline/Local 拒令回读 → Remote 接令 → `S6F11` 事件上报 → 断线重连恢复（**8/8 全绿通过**），并可一键导出单文件 HTML 验收报告。
 3. **本机亲自复现第三方 Python `secsgem` 15/15 互通 & `.NET 4.8` 实跑**：
    ```powershell
-   # 验证第三方独立开源协议栈 secsgem 互通（15/15 PASS）
-   pip install -r tools/interop/requirements.txt
-   .\tools\interop\run-interop.ps1
+   # 一键验证第三方独立开源协议栈 secsgem 互通（15/15 PASS，自动建 .venv 并生成 HTML 互通报告）
+   .\tools\interop\run-interop.bat
 
    # 在真实 .NET Framework 4.8 上编译运行零依赖示例（验证 S1F13/S1F3/S6F11/S2F41）
    dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
@@ -189,6 +188,7 @@ await eqp.EventPostAsync(ceid: 11);                              // 一行上报
 
 ## 📚 配套公开文档导航
 
+- [开发手册（三层解耦架构与业务接入指南）](docs/开发手册.md)
 - [演示与验收手册（8 步闭环 + 期望日志）](docs/演示与验收手册.md)
 - [快速 API 集成速查（INTEGRATION.md）](docs/INTEGRATION.md)
 - [GEM / GEM300 能力声明表](docs/GEM能力声明.md)

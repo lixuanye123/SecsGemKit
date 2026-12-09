@@ -15,9 +15,9 @@
 | `src/Secs.Gem300` | 第 2 层：表驱动 E87（载具与装片口）/ E40（Process Job）/ E94（Control Job）状态机与 S3/S14/S16 协议处理（四目标 `netstandard2.0;net48;net8.0;net10.0`） |
 | `src/Secs.Equipment` | 第 2 层统一门面：设备业务程序只需要直接引用这一层（`SecsEquipment`，全量中文 XML 注释与 `*Async` 异步 API，四目标 `netstandard2.0;net48;net8.0;net10.0`） |
 | `src/Secs.Equipment.Hosting` | 可选 DI 托管扩展：`services.AddSecsEquipment(...)` + `SecsEquipmentHostedService`（四目标 `netstandard2.0;net48;net8.0;net10.0`） |
-| `samples/Net48QuickStart` | `.NET Framework 4.8` 零第三方 SECS 依赖快速接入示范（直接运行回环验证或 `--listen 5000` 监听） |
+| `examples/Net48QuickStart` | `.NET Framework 4.8` 零第三方 SECS 依赖快速接入示范（直接运行回环验证或 `--listen 5000` 监听） |
 | `samples/PlcBridge` | 西门子 S7（DB100/101）与倍福 TwinCAT ADS（`Pack=1` 结构体）三通道解耦桥接模板与内存模拟内核 |
-| `samples/QuickStart` | 第 3 层最小接入示范：`SampleMachineAdapter` + `config/ModelA/`，支持普通模式与 `--host` 托管模式 |
+| `examples/QuickStart` | 第 3 层最小接入示范：`SampleMachineAdapter` + `config/ModelA/`，支持普通模式与 `--host` 托管模式 |
 | `samples/EquipmentDemo` | WinForms 设备模拟与联调面板（含传输引擎下拉切换、GEM300 状态页与模拟 PLC 桥接开关） |
 | `samples/HostSimulator` | WinForms 主机测试端（主动建链、三态指示灯、一键 8 步验收闭环、GEM300 快捷控制） |
 | `config/`（仓库内 `templates/csv`） | 通用脱敏起始 CSV 字典（不含任何工厂私有 ID） |
@@ -28,7 +28,7 @@
 
 ## 2. 最小三层接法
 
-完整可运行代码见 `samples/QuickStart/Program.cs` 与 `samples/QuickStart/SampleMachineAdapter.cs`。
+完整可运行代码见 `examples/QuickStart/Program.cs` 与 `examples/QuickStart/SampleMachineAdapter.cs`。
 
 ```csharp
 await using var equipment = new SecsEquipment();

@@ -1,10 +1,13 @@
+> **评估包说明**：文中提及的 src/、	ests/ 目录对应正式商业源码版的内部模块划分；当前 Trial 评估包已将其编译为 lib/ 与 
+uget/ 下的多目标程序集供直接引用测试。
+
 # `.NET Framework 4.8` 支持技术评估报告
 
 > **实施状态更新（2026-12-07，`SecsGemKit 2.0.0` 已落地）**：本文评估的 **方案 A（自研零第三方 SECS 依赖 HSMS-SS + SECS-II 引擎）已在 `SecsGemKit 2.0.0` 正式实施完成，并进一步升级为“双引擎共存架构”**：
 > - 新增 `src/Secs.Hsms` 原生实现 SEMI E5（全 15 种 SECS-II 数据格式）+ SEMI E37（HSMS-SS 主被动建链、单会话保护、控制帧与 T3–T8 超时、零反射）；
 > - 全部 5 个核心库（`Secs.Hsms`、`Secs.Gem`、`Secs.Gem300`、`Secs.Equipment`、`Secs.Equipment.Hosting`）已多目标输出 **`netstandard2.0;net48;net8.0;net10.0`**，在 `ContinuousIntegrationBuild=true` 下 **0 警告 0 错误**；
-> - 保留 `Secs4Net [3.1.0]` 作为 `.NET 8/10` 可选第二引擎（`SecsGemOptions.Transport = HsmsTransport.Native | HsmsTransport.Secs4Net`），并支持通过 `pack-release.ps1 -Edition Dual|Native|Secs4Net` 与 `pack-sdk.ps1 -Edition ...` 分别打包独立商品版本（`Native` 版 0 个 `Secs4Net.dll`）；
-> - 实测通过：**`net48` 真实运行时 94/94 项单元测试通过** + `net10.0` 106/106 项通过 + `samples/Net48QuickStart` 在 `.NET Framework 4.8` 实机跑通 + Python `secsgem v0.3.0` 双引擎均 **15/15 互通通过**。
+> - 保留 `Secs4Net [3.1.0]` 作为 `.NET 8/10` 可选第二引擎（`SecsGemOptions.Transport = HsmsTransport.Native | HsmsTransport.Secs4Net`）（`Native` 版 0 个 `Secs4Net.dll`）；
+> - 实测通过：**`net48` 真实运行时 94/94 项单元测试通过** + `net10.0` 106/106 项通过 + `examples/Net48QuickStart` 在 `.NET Framework 4.8` 实机跑通 + Python `secsgem v0.3.0` 双引擎均 **15/15 互通通过**。
 >
 > 以下保留 `v1.1.0` 立项前的原始评估分析正文作为架构决策记录。
 
