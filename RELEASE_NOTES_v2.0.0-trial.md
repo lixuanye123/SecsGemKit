@@ -1,6 +1,6 @@
 # SecsGemKit v2.0.0-trial — 免费评估版发布说明 / Free Trial Release Notes
 
-> **更新日期 / Updated Date**: `2026-12-09`  
+> **更新日期 / Updated Date**: `2026-12-14`  
 > **评估形态 / Edition**: `Native`（纯自研零第三方 SECS 依赖，**0 个 `Secs4Net.dll`**，原生支持 `.NET Framework 4.8 ~ .NET 10`）  
 > **重要提示 / Notice**: 本版本为免费评估版，内置编译期 **30 分钟单调时钟**限时保护（满 30 分钟自动有序断链，重启进程可重新评估），严禁用于生产机台部署。
 
@@ -11,7 +11,7 @@
 ### 本版本亮点
 - **100% 自研零第三方 SECS 依赖引擎（`Secs.Hsms`）**：完整实现 SEMI E5（全 15 种 SECS-II 数据格式）与 SEMI E37（HSMS-SS 主被动、无反射单会话 `SelectStatus=3` 保护、T3–T8、LinkTest、Deselect/Separate/Reject、全主消息 `S9F1`）。
 - **全框架原生多目标**：直接提供 `lib/net48`、`lib/net8.0`、`lib/net10.0` Trial DLL（附完整中文 XML 注释）以及 5 个 `-trial` 本地 NuGet 包（`2.0.0-trial`），老产线 `.NET Framework 4.8` 工控机无需升级运行时即可直接集成测试。
-- **开箱 30 秒双端 8 步验收 + HTML 报告导出**：解压双击 `start-demo.bat` 即可自适应高分屏（100%~175% DPI）左右并排拉起预编译 `EquipmentDemo` + `HostSimulator`（**推荐下载 `SecsGemKit-Trial-2.0.0-win-x64.zip` 免安装版，内置完整运行时零依赖即跑**），一键跑通 8 步闭环并一键导出单文件 HTML 验收报告（`reports/`）。
+- **全新 20/24 步标准晶圆厂 FAT 套件 + `S1F3 EqpCheck` 机台预检 + 分章节 HTML 报告导出**：解压双击 `start-demo.bat` 即可自适应高分屏（100%~175% DPI）左右并排拉起预编译 `EquipmentDemo` + `HostSimulator`（**推荐下载 `SecsGemKit-Trial-2.0.0-win-x64.zip` 免安装版，内置完整运行时零依赖即跑**）。支持一键连跑 **20 步标准 GEM FAT**（覆盖单会话 `SelectStatus=3` 抢占保护、E30 五态门控与 `HCACK=1/2/3` 拒码、**`S1F3 EqpCheck` 机台就绪预检与未知 VID `L[0]` 混合边界**、EC 越界拒写、动态 `S2F33~37` 订阅、Trace、报警双上报、Recipe 越权拦截与逐字节比对、`S9F1/F3/F5/F7` 负向异常防护、**断网期间 Spool 缓存与重连 `S6F23` 100% 补发**）+ **可选 4 步 GEM300（E87/E40/E94）全量 24 步 FAT** + **8 步快速冒烟闭环**，一键导出含 6/7 大章节合规统计表的单文件 HTML FAT 报告（`reports/`）。
 - **独立第三方主机一键互通脚本**：内置 `tools/interop/run-interop.bat`，双击自动创建虚拟环境（PyPI 超时自动切换国内镜像）、以 Python `secsgem v0.3.0` 复现 **15/15 项互通通过**，并输出 `logs/interop/interop-report.html`。
 
 ### 压缩包目录结构（`SecsGemKit-Trial-2.0.0[-win-x64].zip`）
@@ -26,7 +26,7 @@ SecsGemKit-Trial-2.0.0/
   CHANGELOG.md                版本变更记录
   demo/
     EquipmentDemo/            预编译设备模拟端（含 --headless、高分屏自适应与 PLC 模拟开关）
-    HostSimulator/            预编译主机测试端（含一键 8 步验收闭环与单文件 HTML 报告导出）
+    HostSimulator/            预编译主机测试端（含 20/24 步标准 FAT、S1F3 EqpCheck 预检、8 步快速闭环与单文件 HTML 报告导出）
     config/                   通用示例 CSV 数据字典模板
     start-demo.bat            双端启动脚本
   lib/
@@ -43,7 +43,7 @@ SecsGemKit-Trial-2.0.0/
 
 ### 快速验证命令
 ```powershell
-# 1. 双击根目录 start-demo.bat，在右侧 HostSimulator 点击「一键执行 8 步验收闭环」
+# 1. 双击根目录 start-demo.bat，在右侧 HostSimulator 点击「▶ 20 步标准 FAT」（或勾选 GEM300 跑 24 步全量 FAT）
 # 2. 复现 .NET Framework 4.8 原生零依赖示例
 dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
 # 3. 复现 Python secsgem 第三方主机 15/15 互通（直接双击批处理，自动配置虚拟环境与镜像源）
@@ -57,7 +57,7 @@ dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
 ### Highlights
 - **100% Original Zero-Third-Party-SECS Engine (`Secs.Hsms`)**: Full SEMI E5 (all 15 SECS-II formats) and SEMI E37 (HSMS-SS Active/Passive, zero-reflection single-session `SelectStatus=3`, T3–T8 timers, LinkTest, Deselect/Separate/Reject, and primary-message `S9F1`).
 - **True Multi-Targeting (`.NET Framework 4.8` ~ `.NET 10`)**: Includes Trial DLLs + XML IntelliSense docs under `lib/net48`, `lib/net8.0`, and `lib/net10.0`, plus 5 local `2.0.0-trial` NuGet packages under `nuget/`.
-- **30-Second Automated 8-Step Acceptance Loop**: Double-click `start-demo.bat` to launch `EquipmentDemo` + `HostSimulator` side by side with a live `[TRIAL]` 30-minute monotonic countdown in the title and status bar.
+- **20/24-Step Automated Fab FAT + `S1F3 EqpCheck` + Chapter-Grouped HTML Report**: Double-click `start-demo.bat` to launch `EquipmentDemo` + `HostSimulator` side by side with a live `[TRIAL]` 30-minute monotonic countdown, run the **20-step Standard GEM FAT** (single-session `SelectStatus=3`, E30 5-state gating & `HCACK=1/2/3`, `S1F3 EqpCheck` readiness & unknown-VID `L[0]` alignment, EC bounds, dynamic `S2F33–37` reports + Trace, `S5F1` set/clear, byte-exact Recipe `S7F1–25`, `S9F1/F3/F5/F7` negative guards, and offline Spool `S2F43/S6F23` 100% replay) + optional **4-step GEM300 (E87/E40/E94)**, and export a standalone HTML FAT sign-off report.
 - **Independent Python `secsgem` 15/15 Interop**: Double-click `tools\interop\run-interop.bat` (auto-provisions `.venv` and generates `logs/interop/interop-report.html`) to independently verify 15/15 interoperability against `secsgem v0.3.0`.
 
 ### Evaluation Limit & License
@@ -70,10 +70,10 @@ dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
 
 ```text
 # ★ Recommended: Self-contained zero-install Trial package (bundles Windows x64 runtime, double-click start-demo.bat out of the box)
-e847e026a6d570924754936dd3fbc7c338ed771d1c41ebab14b9e99d32d612ae  SecsGemKit-Trial-2.0.0-win-x64.zip
+f380ec4819ea2ea8b3c73c32175738841807620d9c7310c337855f46573674b2  SecsGemKit-Trial-2.0.0-win-x64.zip
 
 # Lightweight framework-dependent Trial package (requires .NET 10 Desktop Runtime x64 for WinForms demos; core libs run on .NET 4.8 ~ .NET 10)
-255cd2a1928af5c0905b5292a482ea873e8e9ad985e6e405d360420ebfd3b93b  SecsGemKit-Trial-2.0.0.zip
+53f2aea6f62fd7bd91e585af649676bdb81ac3462785a0a508a3654057f1b535  SecsGemKit-Trial-2.0.0.zip
 ```
 
 Windows PowerShell 核对命令 / Verification command:

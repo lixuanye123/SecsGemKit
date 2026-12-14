@@ -43,7 +43,7 @@
 | **授权成本与方式** | 按机台收费（单台 ¥3,000–¥10,000+），依赖加密狗或 License Server | 免费或百元级，但往往缺状态机、无测试、踩坑成本极高 | **一次买断源码或无限制 SDK，无加密狗、不限自有设备装机台数** |
 | **`.NET Framework 4.8` 支持** | 部分支持，多为老旧 COM / ActiveX / 闭源 DLL | 主流 `Secs4Net 3.x` 仅支持 `.NET 8+`，老产线工控机无法直接接入 | **原生支持 `net48 / netstandard2.0 / net8.0 / net10.0`**（专业版纯自研零第三方 SECS DLL） |
 | **SEMI E30 / E41 / GEM300** | 完整，但黑盒难以定位厂内 EAP 细节 | 裸库仅到 HSMS/SECS-II 编解码，GEM 状态机、Spool、Recipe、GEM300 需从零手写数月 | **开箱即用**：E30 五态 + 远程命令门控 + E41 异常 + 内存/文件 Spool + 程式管理 + 表驱动 E87/E40/E94 |
-| **可验证性与测试背书** | 购买前通常难以跑全量自动化验证 | 缺少端到端测试与第三方主机互通验证 | **免费 Trial 直接下载跑**：自带 8 步自动验收闭环 + Python `secsgem` 15/15 互通脚本 + 200 次双运行时单测 |
+| **可验证性与测试背书** | 购买前通常难以跑全量自动化验证 | 缺少端到端测试与第三方主机互通验证 | **免费 Trial 直接下载跑**：自带 **20/24 步标准出厂 FAT（含 `S1F3 EqpCheck` 机台预检）** + Python `secsgem` 15/15 互通 + 200 次双运行时单测 |
 | **PLC 对接示范** | 无或单独高价插件 | 无 | **附西门子 S7（DB100/101）+ 倍福 TwinCAT ADS 三通道解耦模板与模拟开关** |
 | **源码可控性** | 闭源黑盒，遇产线特殊 EAP 方言响应慢 | 碎片化代码难以维护 | **专业/标准/双引擎源码版全量 C# 源码 + 全量中文 XML 注释 + CI 零警告** |
 
@@ -54,9 +54,9 @@
 您可以直接下载免费评估包在本机完整跑通，**先实测再决定**：
 
 1. **下载免费评估包**：前往 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0-win-x64.zip`**（**推荐，内置完整运行时，免装任何环境双击即跑**；已装 `.NET 10 Desktop Runtime` 也可下载轻量包 `SecsGemKit-Trial-2.0.0.zip`）并解压。
-2. **双击 `start-demo.bat` 跑通 8 步闭环并导出 HTML 报告**：
+2. **双击 `start-demo.bat` 跑通 20/24 步标准出厂 FAT 并导出分章节 HTML 报告**：
    - 自动并排启动左侧 **设备模拟端（`EquipmentDemo`）** 与右侧 **主机测试端（`HostSimulator`）**（自适应 100%~175% 高分屏缩放）；
-   - 在右侧点击 **`▶ 一键执行 8 步验收闭环`**，30 秒内自动完成 HSMS Select → S1F13 → Offline/Local 拒令回读 → Remote 接令 → `S6F11` 事件上报 → 断线重连恢复（**8/8 全绿通过**），并可一键导出单文件 HTML 验收报告。
+   - 在右侧点击 **`▶ 20 步标准 FAT`**（或勾选 `含 GEM300 (4 项)` 执行 **24 步全量 FAT**；亦保留 **`▶ 快速 8 步闭环`**），15 秒内按晶圆厂真实 FAT 标准自动核验：单会话 `SelectStatus=3` 抢占保护 → E30 五态门控与拒码（`HCACK=1/2/3`） → **`S1F3 EqpCheck` 机台就绪预检与未知 VID `L[0]` 混合边界** → EC 越界拒写 → 动态定义绑定报表 `S2F33~37` 触发 `S6F11` + Trace → 报警置位/清除双上报 → Recipe 路径越权拦截与逐字节回读比对 → `S9F1/F3/F5/F7` 负向异常防护 → **断网期间 Spool 缓存与重连 `S6F23` 100% 补发**（**20/20 或 24/24 全绿通过**），一键导出分章节统计的单文件 HTML FAT 报告。
 3. **本机亲自复现第三方 Python `secsgem` 15/15 互通 & `.NET 4.8` 实跑**：
    ```powershell
    # 一键验证第三方独立开源协议栈 secsgem 互通（15/15 PASS，自动建 .venv 并生成 HTML 互通报告）
@@ -66,7 +66,7 @@
    dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
    ```
 
-> **Trial 评估版说明**：免费评估包内置编译期 **30 分钟单调时钟**限制（进程首次 `CommEnable` 或 `Selected` 后计时，窗口标题与状态栏实时倒计时），满 30 分钟后自动触发有序断链并拒绝同进程重连；重启进程可继续评估。到期前全部 GEM / GEM300 / PLC 模拟 / 8 步自动验收功能 **100% 开放**。评估包仅限内部测试、联调演示与 FAT 预评估，禁止用于生产机台部署（详见 [LICENSE-TRIAL.zh-CN.txt](LICENSE-TRIAL.zh-CN.txt)）。
+> **Trial 评估版说明**：免费评估包内置编译期 **30 分钟单调时钟**限制（进程首次 `CommEnable` 或 `Selected` 后计时，窗口标题与状态栏实时倒计时），满 30 分钟后自动触发有序断链并拒绝同进程重连；重启进程可继续评估。到期前全部 GEM / GEM300 / PLC 模拟 / 20+4 步标准 FAT / `S1F3 EqpCheck` 预检功能 **100% 开放**。评估包仅限内部测试、联调演示与 FAT 预评估，禁止用于生产机台部署（详见 [LICENSE-TRIAL.zh-CN.txt](LICENSE-TRIAL.zh-CN.txt)）。
 
 ---
 
@@ -189,7 +189,7 @@ await eqp.EventPostAsync(ceid: 11);                              // 一行上报
 ## 📚 配套公开文档导航
 
 - [开发手册（三层解耦架构与业务接入指南）](docs/开发手册.md)
-- [演示与验收手册（8 步闭环 + 期望日志）](docs/演示与验收手册.md)
+- [演示与出厂 FAT 验收手册（20/24 步标准 FAT + S1F3 EqpCheck + 8 步快速闭环）](docs/演示与验收手册.md)
 - [快速 API 集成速查（INTEGRATION.md）](docs/INTEGRATION.md)
 - [GEM / GEM300 能力声明表](docs/GEM能力声明.md)
 - [Stream / Function 覆盖矩阵](docs/SF覆盖矩阵.md)

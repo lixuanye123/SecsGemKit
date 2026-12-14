@@ -43,7 +43,7 @@ Countless semiconductor, solar/PV, flat-panel display, and automated assembly to
 | **Licensing & Cost** | Per-tool royalties (USD 500–2,000+ / tool), USB dongles or license servers | Free transport only, or unmaintained snippets with months of hidden engineering cost | **One-time buyout (source or unrestricted SDK), zero dongles, unlimited internal tool deployments** |
 | **`.NET Framework 4.8` Support** | Often legacy COM/ActiveX wrappers | `Secs4Net 3.x` requires `.NET 8+`, blocking `.NET 4.8` production IPCs | **Native `net48 / netstandard2.0 / net8.0 / net10.0`** (Pro `Native` edition has **0** third-party SECS DLLs) |
 | **GEM E30 / E41 / GEM300** | Complete, but closed-source when debugging fab-specific EAP quirks | Transport only — you must build E30 state models, Spooling, Recipes, S9Fx, and GEM300 from scratch | **Turnkey stack**: E30 5-state + gating, E41 Exceptions, Memory/File Spooling, Recipe transfer + `S7F27`, table-driven E87/E40/E94 |
-| **Pre-Purchase Verification** | Usually gated behind sales calls | No end-to-end validation suite | **Free downloadable Trial**: 8-step automated acceptance UI + Python `secsgem` 15/15 interop + 200 dual-runtime unit tests |
+| **Pre-Purchase Verification** | Usually gated behind sales calls | No end-to-end validation suite | **Free downloadable Trial**: **20/24-step Standard Fab FAT UI (incl. `S1F3 EqpCheck`)** + Python `secsgem` 15/15 interop + 200 dual-runtime unit tests |
 | **PLC Bridge Templates** | Separate expensive add-ons or none | None | **Includes decoupled Siemens S7 (DB100/101) & Beckhoff TwinCAT ADS templates + in-memory simulator** |
 | **Maintainability** | Black-box binary | Ad-hoc glue code | **Clean C# source editions, full XML docs, deterministic CI builds with 0 warnings (`TreatWarningsAsErrors`)** |
 
@@ -54,9 +54,9 @@ Countless semiconductor, solar/PV, flat-panel display, and automated assembly to
 Try before you buy on your own Windows workstation:
 
 1. **Download the Trial Package**: Grab **`SecsGemKit-Trial-2.0.0-win-x64.zip`** (**recommended zero-install self-contained package**, or the lightweight `SecsGemKit-Trial-2.0.0.zip`) from [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) and extract it.
-2. **Run the 8-Step Local Acceptance Loop & Export HTML Report**: Double-click `start-demo.bat`:
+2. **Run the 20/24-Step Automated Fab FAT & Export Grouped HTML Report**: Double-click `start-demo.bat`:
    - Launches **EquipmentDemo** (Passive `127.0.0.1:5000`) and **HostSimulator** (Active) side by side (High-DPI responsive 100%–175%).
-   - Click the **8-Step Acceptance** button in `HostSimulator` to automatically verify HSMS Select → S1F13/F14 → Offline/Local command rejection + SV readback → Remote command acceptance → `S6F11` event report → disconnect/reconnect recovery (**8/8 PASS**), then click **Export HTML Report** to save a shareable report under `reports/`.
+   - Click **`▶ 20 步标准 FAT`** (or check `含 GEM300 (4 项)` for **24-step Full GEM+GEM300 FAT**, or **`▶ 快速 8 步闭环`**) in `HostSimulator` to automatically verify single-session `SelectStatus=3` protection → E30 5-state gating & `HCACK=1/2/3` rejection codes → **`S1F3 EqpCheck` pre-lot readiness & unknown-VID `L[0]` boundary alignment** → EC range enforcement → dynamic `S2F33/35/37` + `S6F11` & Trace → `S5F1` alarm set/clear → Recipe path-traversal guard & byte-exact `S7F3/F5` + formatted `S7F23/F25` → `S9F1/F3/F5/F7` negative testing → **offline Spool buffering & `S6F23` 100% replay** (**20/20 or 24/24 PASS**), then export a chapter-grouped standalone HTML FAT report under `reports/`.
 3. **Reproduce Independent Python `secsgem` Interop & `.NET 4.8` Execution**:
    ```powershell
    # One-click independent third-party Python secsgem v0.3.0 host interop (15/15 PASS + HTML report)
