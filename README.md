@@ -8,7 +8,7 @@
 
 [![.NET](https://img.shields.io/badge/.NET-Framework%204.8%20~%20.NET%2010-512BD4?style=flat-square&logo=dotnet)](docs/评估-NetFramework48支持.md)
 [![Zero 3rd-Party SECS DLL](https://img.shields.io/badge/SECS%20Engine-Zero%203rd--Party%20SECS%20DLL-0EA5E9?style=flat-square)](DEPENDENCIES.md)
-[![Tests](https://img.shields.io/badge/Tests-200%2F200%20Passed%20(net48%20%2B%20net10)-16A34A?style=flat-square)](docs/SF覆盖矩阵.md)
+[![Tests](https://img.shields.io/badge/Tests-201%2F201%20Passed%20(net48%20%2B%20net10)-16A34A?style=flat-square)](docs/SF覆盖矩阵.md)
 [![secsgem Interop](https://img.shields.io/badge/secsgem%20v0.3.0%20Interop-15%2F15%20Passed-16A34A?style=flat-square)](assets/interop-secsgem-15of15.png)
 [![Trial Release](https://img.shields.io/badge/Free%20Trial-v2.0.0--trial-F59E0B?style=flat-square)](https://github.com/lixuanye123/SecsGemKit/releases)
 
@@ -43,7 +43,7 @@
 | **授权成本与方式** | 按机台收费（单台 ¥3,000–¥10,000+），依赖加密狗或 License Server | 免费或百元级，但往往缺状态机、无测试、踩坑成本极高 | **一次买断源码或无限制 SDK，无加密狗、不限自有设备装机台数** |
 | **`.NET Framework 4.8` 支持** | 部分支持，多为老旧 COM / ActiveX / 闭源 DLL | 主流 `Secs4Net 3.x` 仅支持 `.NET 8+`，老产线工控机无法直接接入 | **原生支持 `net48 / netstandard2.0 / net8.0 / net10.0`**（专业版纯自研零第三方 SECS DLL） |
 | **SEMI E30 / E41 / GEM300** | 完整，但黑盒难以定位厂内 EAP 细节 | 裸库仅到 HSMS/SECS-II 编解码，GEM 状态机、Spool、Recipe、GEM300 需从零手写数月 | **开箱即用**：E30 五态 + 远程命令门控 + E41 异常 + 内存/文件 Spool + 程式管理 + 表驱动 E87/E40/E94 |
-| **可验证性与测试背书** | 购买前通常难以跑全量自动化验证 | 缺少端到端测试与第三方主机互通验证 | **免费 Trial 直接下载跑**：自带 **20/24 步标准出厂 FAT（含 `S1F3 EqpCheck` 机台预检）** + Python `secsgem` 15/15 互通 + 200 次双运行时单测 |
+| **可验证性与测试背书** | 购买前通常难以跑全量自动化验证 | 缺少端到端测试与第三方主机互通验证 | **免费 Trial 直接下载跑**：自带 **自动适配第三方机台的 20/24 步标准 FAT（含 `S1F3 EqpCheck`、`S2F33/F35` 正负向、4 表原生 Excel `.xlsx` 吐档）** + Python `secsgem` 15/15 互通 + 201 次双运行时单测 |
 | **PLC 对接示范** | 无或单独高价插件 | 无 | **附西门子 S7（DB100/101）+ 倍福 TwinCAT ADS 三通道解耦模板与模拟开关** |
 | **源码可控性** | 闭源黑盒，遇产线特殊 EAP 方言响应慢 | 碎片化代码难以维护 | **专业/标准/双引擎源码版全量 C# 源码 + 全量中文 XML 注释 + CI 零警告** |
 
@@ -54,9 +54,9 @@
 您可以直接下载免费评估包在本机完整跑通，**先实测再决定**：
 
 1. **下载免费评估包**：前往 [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) 下载 **`SecsGemKit-Trial-2.0.0-win-x64.zip`**（**推荐，内置完整运行时，免装任何环境双击即跑**；已装 `.NET 10 Desktop Runtime` 也可下载轻量包 `SecsGemKit-Trial-2.0.0.zip`）并解压。
-2. **双击 `start-demo.bat` 跑通 20/24 步标准出厂 FAT 并导出分章节 HTML 报告**：
+2. **双击 `start-demo.bat` 跑通 20/24 步标准出厂 FAT 并一键导出 HTML + 4 表原生 Excel (`.xlsx`)**：
    - 自动并排启动左侧 **设备模拟端（`EquipmentDemo`）** 与右侧 **主机测试端（`HostSimulator`）**（自适应 100%~175% 高分屏缩放）；
-   - 在右侧点击 **`▶ 20 步标准 FAT`**（或勾选 `含 GEM300 (4 项)` 执行 **24 步全量 FAT**；亦保留 **`▶ 快速 8 步闭环`**），15 秒内按晶圆厂真实 FAT 标准自动核验：单会话 `SelectStatus=3` 抢占保护 → E30 五态门控与拒码（`HCACK=1/2/3`） → **`S1F3 EqpCheck` 机台就绪预检与未知 VID `L[0]` 混合边界** → EC 越界拒写 → 动态定义绑定报表 `S2F33~37` 触发 `S6F11` + Trace → 报警置位/清除双上报 → Recipe 路径越权拦截与逐字节回读比对 → `S9F1/F3/F5/F7` 负向异常防护 → **断网期间 Spool 缓存与重连 `S6F23` 100% 补发**（**20/20 或 24/24 全绿通过**），一键导出分章节统计的单文件 HTML FAT 报告。
+   - 在右侧点击 **`▶ 20 步标准 FAT`**（或勾选 `含 GEM300 (4 项)` 执行 **24 步全量 FAT**；亦保留 **`▶ 快速 8 步闭环`**），连机后**自动通过 `S1F11/F21/F23/S2F29/S5F5/S7F19` 发现对端设备真实字典（可直连任意第三方 GEM 机台自动适配 VID/CEID/EC/ALID 与数值控制态）**，15 秒内自动核验：单会话 `SelectStatus=3` 抢占保护 → E30 五态门控与拒码（`HCACK=1/2/3`） → **`S1F3 EqpCheck` 机台就绪预检与未知 VID `L[0]` 混合边界** → EC 按类型改写 + 越界(`EAC=3`)/未知(`EAC=1`) 拒写 → **`S2F33/F35/F37` 动态绑定（含未知 VID `DRACK=4`、未知 CEID `LRACK=4`、未知 RPTID `LRACK=5` 负向用例与无损还原）** + Trace（含未知 SVID 拒码） → 报警双上报 → Recipe 越权拦截与逐字节回读比对 → `S9F1/F3/F5/F7` 负向防护 → **断网期间 Spool 缓存与重连 `S6F23` 100% 补发**（**20/20 或 24/24 全绿通过**），一键导出分章节 **HTML** 与 **4 工作表原生 Excel (`.xlsx`，含自动发现的完整设备字典快照)**。
 3. **本机亲自复现第三方 Python `secsgem` 15/15 互通 & `.NET 4.8` 实跑**：
    ```powershell
    # 一键验证第三方独立开源协议栈 secsgem 互通（15/15 PASS，自动建 .venv 并生成 HTML 互通报告）
@@ -128,7 +128,7 @@ await eqp.EventPostAsync(ceid: 11);                              // 一行上报
 
 | 验证项目 | 运行环境 / 目标框架 | 实测结果 | 参考文档 |
 | --- | --- | --- | --- |
-| **双运行时全量单元测试** | `.NET Framework 4.8` + `.NET 10 LTS` | **200 / 200 全部通过**（`net48` 94 项 + `net10` 106 项，CI 开启 `TreatWarningsAsErrors` **0 警告 0 错误**） | [SF 覆盖矩阵](docs/SF覆盖矩阵.md) |
+| **双运行时全量单元测试** | `.NET Framework 4.8` + `.NET 10 LTS` | **201 / 201 全部通过**（`net48` 94 项 + `net10` 107 项，含异构第三方机台自动适配与 Excel 吐档单测，CI 开启 `TreatWarningsAsErrors` **0 警告 0 错误**） | [SF 覆盖矩阵](docs/SF覆盖矩阵.md) |
 | **第三方开源主机互通** | Python `secsgem v0.3.0`（独立协议栈） | **15 / 15 项全通过**（自研 `Native` 引擎与可选 `Secs4Net` 引擎双引擎均 15/15 通过） | [演示与验收手册](docs/演示与验收手册.md) |
 | **5 分钟复合负载浸泡压测**（`SoakRunner`） | 自研 `Secs.Hsms`（Native）引擎，本机回环 | WorkingSet 增幅 **`+1.31%`**（`41.7 → 42.2 MB`）、**`0` 未处理异常**、事件送达 **`100.00%`**（`3,158/3,158`，含强制断线 Spool 补发）、往返时延 **`P50 = 0.31 ms` / `P99 = 1.57 ms`** | [GEM 能力声明](docs/GEM能力声明.md) |
 | **`.NET Framework 4.8` 实机回环** | Windows `.NET Framework 4.8.9363.0` | `Secs4Net available on net48: False`，零第三方 SECS DLL 直接跑通 `S1F13/S1F3/S6F11/S2F41` | [.NET 4.8 评估报告](docs/评估-NetFramework48支持.md) |

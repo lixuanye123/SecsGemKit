@@ -8,7 +8,7 @@
 
 [![.NET](https://img.shields.io/badge/.NET-Framework%204.8%20~%20.NET%2010-512BD4?style=flat-square&logo=dotnet)](docs/评估-NetFramework48支持.md)
 [![Zero 3rd-Party SECS DLL](https://img.shields.io/badge/SECS%20Engine-Zero%203rd--Party%20SECS%20DLL-0EA5E9?style=flat-square)](DEPENDENCIES.md)
-[![Tests](https://img.shields.io/badge/Tests-200%2F200%20Passed%20(net48%20%2B%20net10)-16A34A?style=flat-square)](docs/SF覆盖矩阵.md)
+[![Tests](https://img.shields.io/badge/Tests-201%2F201%20Passed%20(net48%20%2B%20net10)-16A34A?style=flat-square)](docs/SF覆盖矩阵.md)
 [![secsgem Interop](https://img.shields.io/badge/secsgem%20v0.3.0%20Interop-15%2F15%20Passed-16A34A?style=flat-square)](assets/interop-secsgem-15of15.png)
 [![Trial Release](https://img.shields.io/badge/Free%20Trial-v2.0.0--trial-F59E0B?style=flat-square)](https://github.com/lixuanye123/SecsGemKit/releases)
 
@@ -43,7 +43,7 @@ Countless semiconductor, solar/PV, flat-panel display, and automated assembly to
 | **Licensing & Cost** | Per-tool royalties (USD 500–2,000+ / tool), USB dongles or license servers | Free transport only, or unmaintained snippets with months of hidden engineering cost | **One-time buyout (source or unrestricted SDK), zero dongles, unlimited internal tool deployments** |
 | **`.NET Framework 4.8` Support** | Often legacy COM/ActiveX wrappers | `Secs4Net 3.x` requires `.NET 8+`, blocking `.NET 4.8` production IPCs | **Native `net48 / netstandard2.0 / net8.0 / net10.0`** (Pro `Native` edition has **0** third-party SECS DLLs) |
 | **GEM E30 / E41 / GEM300** | Complete, but closed-source when debugging fab-specific EAP quirks | Transport only — you must build E30 state models, Spooling, Recipes, S9Fx, and GEM300 from scratch | **Turnkey stack**: E30 5-state + gating, E41 Exceptions, Memory/File Spooling, Recipe transfer + `S7F27`, table-driven E87/E40/E94 |
-| **Pre-Purchase Verification** | Usually gated behind sales calls | No end-to-end validation suite | **Free downloadable Trial**: **20/24-step Standard Fab FAT UI (incl. `S1F3 EqpCheck`)** + Python `secsgem` 15/15 interop + 200 dual-runtime unit tests |
+| **Pre-Purchase Verification** | Usually gated behind sales calls | No end-to-end validation suite | **Free downloadable Trial**: **Auto-adapting 20/24-step Fab FAT UI (works on any 3rd-party GEM tool + `S1F3 EqpCheck` + 4-sheet Excel `.xlsx` export)** + Python `secsgem` 15/15 interop + 201 dual-runtime unit tests |
 | **PLC Bridge Templates** | Separate expensive add-ons or none | None | **Includes decoupled Siemens S7 (DB100/101) & Beckhoff TwinCAT ADS templates + in-memory simulator** |
 | **Maintainability** | Black-box binary | Ad-hoc glue code | **Clean C# source editions, full XML docs, deterministic CI builds with 0 warnings (`TreatWarningsAsErrors`)** |
 
@@ -54,9 +54,9 @@ Countless semiconductor, solar/PV, flat-panel display, and automated assembly to
 Try before you buy on your own Windows workstation:
 
 1. **Download the Trial Package**: Grab **`SecsGemKit-Trial-2.0.0-win-x64.zip`** (**recommended zero-install self-contained package**, or the lightweight `SecsGemKit-Trial-2.0.0.zip`) from [GitHub Releases](https://github.com/lixuanye123/SecsGemKit/releases) and extract it.
-2. **Run the 20/24-Step Automated Fab FAT & Export Grouped HTML Report**: Double-click `start-demo.bat`:
+2. **Run the Auto-Adapting 20/24-Step Automated Fab FAT & Export HTML + Native 4-Sheet Excel (`.xlsx`)**: Double-click `start-demo.bat`:
    - Launches **EquipmentDemo** (Passive `127.0.0.1:5000`) and **HostSimulator** (Active) side by side (High-DPI responsive 100%–175%).
-   - Click **`▶ 20 步标准 FAT`** (or check `含 GEM300 (4 项)` for **24-step Full GEM+GEM300 FAT**, or **`▶ 快速 8 步闭环`**) in `HostSimulator` to automatically verify single-session `SelectStatus=3` protection → E30 5-state gating & `HCACK=1/2/3` rejection codes → **`S1F3 EqpCheck` pre-lot readiness & unknown-VID `L[0]` boundary alignment** → EC range enforcement → dynamic `S2F33/35/37` + `S6F11` & Trace → `S5F1` alarm set/clear → Recipe path-traversal guard & byte-exact `S7F3/F5` + formatted `S7F23/F25` → `S9F1/F3/F5/F7` negative testing → **offline Spool buffering & `S6F23` 100% replay** (**20/20 or 24/24 PASS**), then export a chapter-grouped standalone HTML FAT report under `reports/`.
+   - Click **`▶ 20 步标准 FAT`** (or check `含 GEM300 (4 项)` for **24-step Full GEM+GEM300 FAT**, or **`▶ 快速 8 步闭环`**) in `HostSimulator`. After `S1F13`/`S1F1`, it **automatically discovers the peer tool's live dictionary (`S1F11/F21/F23/S2F29/S5F5/S7F19`)** so it adapts seamlessly to any third-party SEMI E30 tool (ASCII or numeric `1–5` ControlState, arbitrary VID/CEID/EC/ALID IDs), executing both positive and negative checks: single-session `SelectStatus=3` → E30 5-state gating & `HCACK=1/2/3` → **`S1F3 EqpCheck` readiness & dynamic missing-VID `L[0]` alignment** → typed EC write + out-of-range (`EAC=3`) & unknown (`EAC=1`) rejection → **dynamic `S2F33/35/37` binding (`DRACK=4`, `LRACK=4`, `LRACK=5` negative checks + lossless link restoration)** + Trace (incl. unknown-SVID rejection) → `S5F1` alarm set/clear → Recipe path-traversal guard & byte-exact `S7F3/F5` → `S9F1/F3/F5/F7` → **offline Spool `S2F43/S6F23` 100% replay** (**20/20 or 24/24 PASS**), then exports both standalone HTML and a **zero-dependency 4-sheet Excel (`.xlsx`) workbook** (`Overview`, `FAT Details`, `Discovered Dictionary Snapshot`, `Events & Alarms`).
 3. **Reproduce Independent Python `secsgem` Interop & `.NET 4.8` Execution**:
    ```powershell
    # One-click independent third-party Python secsgem v0.3.0 host interop (15/15 PASS + HTML report)
@@ -126,7 +126,7 @@ See [`examples/`](examples/README.md) (including `Microsoft.Extensions.Hosting` 
 
 | Verification Suite | Runtime / Stack | Observed Result | Reference |
 | --- | --- | --- | --- |
-| **Dual-Runtime Automated Unit Tests** | `.NET Framework 4.8` + `.NET 10 LTS` | **200 / 200 PASSED** (`net48`: 94 + `net10`: 106; **0 warnings, 0 errors** under `TreatWarningsAsErrors`) | [S/F Coverage Matrix](docs/SF覆盖矩阵.md) |
+| **Dual-Runtime Automated Unit Tests** | `.NET Framework 4.8` + `.NET 10 LTS` | **201 / 201 PASSED** (`net48`: 94 + `net10`: 107, incl. alien 3rd-party auto-adaptation & OpenXML `.xlsx` test; **0 warnings, 0 errors** under `TreatWarningsAsErrors`) | [S/F Coverage Matrix](docs/SF覆盖矩阵.md) |
 | **Third-Party Host Interoperability** | Open-source Python `secsgem v0.3.0` | **15 / 15 PASSED** on both self-built `Native` engine and optional `Secs4Net` engine | [Demo & Acceptance Guide](docs/演示与验收手册.md) |
 | **5-Minute Compound Load Soak Test** (`SoakRunner`) | Self-built `Secs.Hsms` (`Native`), loopback | WorkingSet delta **`+1.31%`** (`41.7 → 42.2 MB`), **`0` faults**, **`100.00%`** event delivery (`3,158/3,158`, incl. disconnect Spool replay), RTT **`P50 = 0.31 ms` / `P99 = 1.57 ms`** | [GEM Capability Statement](docs/GEM能力声明.md) |
 | **Real `.NET Framework 4.8` Loopback** | Windows `.NET Framework 4.8.9363.0` | `Secs4Net available on net48: False`; `S1F13/S1F3/S6F11/S2F41` all passed with 0 third-party SECS DLLs | [.NET 4.8 Assessment](docs/评估-NetFramework48支持.md) |

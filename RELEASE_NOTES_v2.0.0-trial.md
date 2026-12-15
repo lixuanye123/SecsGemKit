@@ -1,6 +1,6 @@
 # SecsGemKit v2.0.0-trial — 免费评估版发布说明 / Free Trial Release Notes
 
-> **更新日期 / Updated Date**: `2026-12-14`  
+> **更新日期 / Updated Date**: `2026-12-15`  
 > **评估形态 / Edition**: `Native`（纯自研零第三方 SECS 依赖，**0 个 `Secs4Net.dll`**，原生支持 `.NET Framework 4.8 ~ .NET 10`）  
 > **重要提示 / Notice**: 本版本为免费评估版，内置编译期 **30 分钟单调时钟**限时保护（满 30 分钟自动有序断链，重启进程可重新评估），严禁用于生产机台部署。
 
@@ -11,7 +11,7 @@
 ### 本版本亮点
 - **100% 自研零第三方 SECS 依赖引擎（`Secs.Hsms`）**：完整实现 SEMI E5（全 15 种 SECS-II 数据格式）与 SEMI E37（HSMS-SS 主被动、无反射单会话 `SelectStatus=3` 保护、T3–T8、LinkTest、Deselect/Separate/Reject、全主消息 `S9F1`）。
 - **全框架原生多目标**：直接提供 `lib/net48`、`lib/net8.0`、`lib/net10.0` Trial DLL（附完整中文 XML 注释）以及 5 个 `-trial` 本地 NuGet 包（`2.0.0-trial`），老产线 `.NET Framework 4.8` 工控机无需升级运行时即可直接集成测试。
-- **全新 20/24 步标准晶圆厂 FAT 套件 + `S1F3 EqpCheck` 机台预检 + 分章节 HTML 报告导出**：解压双击 `start-demo.bat` 即可自适应高分屏（100%~175% DPI）左右并排拉起预编译 `EquipmentDemo` + `HostSimulator`（**推荐下载 `SecsGemKit-Trial-2.0.0-win-x64.zip` 免安装版，内置完整运行时零依赖即跑**）。支持一键连跑 **20 步标准 GEM FAT**（覆盖单会话 `SelectStatus=3` 抢占保护、E30 五态门控与 `HCACK=1/2/3` 拒码、**`S1F3 EqpCheck` 机台就绪预检与未知 VID `L[0]` 混合边界**、EC 越界拒写、动态 `S2F33~37` 订阅、Trace、报警双上报、Recipe 越权拦截与逐字节比对、`S9F1/F3/F5/F7` 负向异常防护、**断网期间 Spool 缓存与重连 `S6F23` 100% 补发**）+ **可选 4 步 GEM300（E87/E40/E94）全量 24 步 FAT** + **8 步快速冒烟闭环**，一键导出含 6/7 大章节合规统计表的单文件 HTML FAT 报告（`reports/`）。
+- **全新第三方机台自动适配 20/24 步标准 FAT + `S1F3 EqpCheck` + 零依赖 4 表原生 Excel (`.xlsx`) / HTML 双报告导出**：解压双击 `start-demo.bat` 即可自适应高分屏（100%~175% DPI）左右并排拉起预编译 `EquipmentDemo` + `HostSimulator`（**推荐下载 `SecsGemKit-Trial-2.0.0-win-x64.zip` 免安装版，内置完整运行时零依赖即跑**）。连机后**自动通过 `S1F11/F21/F23/S2F29/S5F5/S7F19` 发现目标机台真实字典（可直连任意第三方 GEM 机台自动适配 VID/CEID/EC/ALID 与 ASCII/数值控制态）**，一键连跑 **20 步标准 GEM FAT**（覆盖单会话 `SelectStatus=3` 抢占保护、E30 五态门控与 `HCACK=1/2/3` 拒码、**`S1F3 EqpCheck` 机台就绪预检与动态未知 VID `L[0]` 混合边界**、按真实类型改写 EC + 越界(`EAC=3`)/未知(`EAC=1`) 拒写、**动态 `S2F33/F35/F37` 绑定 + 未知 VID `DRACK=4` / 未知 CEID `LRACK=4` / 未知 RPTID `LRACK=5` 负向用例与无损还原**、Trace 含未知 SVID 拒码、报警双上报、Recipe 越权拦截与逐字节比对、`S9F1/F3/F5/F7` 负向防护、**断网期间 Spool 缓存与重连 `S6F23` 100% 补发**）+ **可选 4 步 GEM300（E87/E40/E94）全量 24 步 FAT** + **8 步快速闭环**，一键双格式导出单文件 **HTML** 与 **4 工作表原生 Excel (`.xlsx`，含 `验收总览` / `FAT明细清单` / `设备字典快照` / `事件与报警抽样`)** 报告至 `reports/`。
 - **独立第三方主机一键互通脚本**：内置 `tools/interop/run-interop.bat`，双击自动创建虚拟环境（PyPI 超时自动切换国内镜像）、以 Python `secsgem v0.3.0` 复现 **15/15 项互通通过**，并输出 `logs/interop/interop-report.html`。
 
 ### 压缩包目录结构（`SecsGemKit-Trial-2.0.0[-win-x64].zip`）
@@ -26,7 +26,7 @@ SecsGemKit-Trial-2.0.0/
   CHANGELOG.md                版本变更记录
   demo/
     EquipmentDemo/            预编译设备模拟端（含 --headless、高分屏自适应与 PLC 模拟开关）
-    HostSimulator/            预编译主机测试端（含 20/24 步标准 FAT、S1F3 EqpCheck 预检、8 步快速闭环与单文件 HTML 报告导出）
+    HostSimulator/            预编译主机测试端（含第三方机台自动适配 20/24 步标准 FAT、S1F3 EqpCheck 预检、8 步快速闭环与 HTML / 4 表 Excel .xlsx 导出）
     config/                   通用示例 CSV 数据字典模板
     start-demo.bat            双端启动脚本
   lib/
@@ -57,7 +57,7 @@ dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
 ### Highlights
 - **100% Original Zero-Third-Party-SECS Engine (`Secs.Hsms`)**: Full SEMI E5 (all 15 SECS-II formats) and SEMI E37 (HSMS-SS Active/Passive, zero-reflection single-session `SelectStatus=3`, T3–T8 timers, LinkTest, Deselect/Separate/Reject, and primary-message `S9F1`).
 - **True Multi-Targeting (`.NET Framework 4.8` ~ `.NET 10`)**: Includes Trial DLLs + XML IntelliSense docs under `lib/net48`, `lib/net8.0`, and `lib/net10.0`, plus 5 local `2.0.0-trial` NuGet packages under `nuget/`.
-- **20/24-Step Automated Fab FAT + `S1F3 EqpCheck` + Chapter-Grouped HTML Report**: Double-click `start-demo.bat` to launch `EquipmentDemo` + `HostSimulator` side by side with a live `[TRIAL]` 30-minute monotonic countdown, run the **20-step Standard GEM FAT** (single-session `SelectStatus=3`, E30 5-state gating & `HCACK=1/2/3`, `S1F3 EqpCheck` readiness & unknown-VID `L[0]` alignment, EC bounds, dynamic `S2F33–37` reports + Trace, `S5F1` set/clear, byte-exact Recipe `S7F1–25`, `S9F1/F3/F5/F7` negative guards, and offline Spool `S2F43/S6F23` 100% replay) + optional **4-step GEM300 (E87/E40/E94)**, and export a standalone HTML FAT sign-off report.
+- **Auto-Adapting 20/24-Step Fab FAT + `S1F3 EqpCheck` + Native 4-Sheet Excel (`.xlsx`) & HTML Reports**: Double-click `start-demo.bat` to launch `EquipmentDemo` + `HostSimulator` side by side with a live `[TRIAL]` 30-minute monotonic countdown. Upon connecting, `HostSimulator` automatically discovers the peer equipment dictionary (`S1F11/F21/F23/S2F29/S5F5/S7F19`) so the **20-step Standard GEM FAT (+ optional 4-step GEM300)** adapts seamlessly to any third-party SEMI E30 tool — covering positive & negative cases (`DRACK=4`, `LRACK=4`, `LRACK=5` with lossless link restoration, `EAC=1/3`, `TIAACK=2`, `S1F3 EqpCheck` unknown-VID `L[0]` & `S9F7`, `S9F1/3/5/7`, offline Spool `S6F23` replay) — and exports both standalone HTML and a zero-dependency **4-sheet Excel (`.xlsx`)** workbook (`Overview`, `FAT Details`, `Discovered Dictionary Snapshot`, `Events & Alarms`).
 - **Independent Python `secsgem` 15/15 Interop**: Double-click `tools\interop\run-interop.bat` (auto-provisions `.venv` and generates `logs/interop/interop-report.html`) to independently verify 15/15 interoperability against `secsgem v0.3.0`.
 
 ### Evaluation Limit & License
@@ -70,10 +70,10 @@ dotnet run --project examples/Net48QuickStart/Net48QuickStart.csproj -c Release
 
 ```text
 # ★ Recommended: Self-contained zero-install Trial package (bundles Windows x64 runtime, double-click start-demo.bat out of the box)
-f380ec4819ea2ea8b3c73c32175738841807620d9c7310c337855f46573674b2  SecsGemKit-Trial-2.0.0-win-x64.zip
+ed40c5e30352bdeafe8f18e3a6787ea98a5feec2620a31048e17f9203a3f5b52  SecsGemKit-Trial-2.0.0-win-x64.zip
 
 # Lightweight framework-dependent Trial package (requires .NET 10 Desktop Runtime x64 for WinForms demos; core libs run on .NET 4.8 ~ .NET 10)
-53f2aea6f62fd7bd91e585af649676bdb81ac3462785a0a508a3654057f1b535  SecsGemKit-Trial-2.0.0.zip
+67121160f439e81f5ab14290bd9e589f2fc4d17a8c4556120218bca860e8dbd4  SecsGemKit-Trial-2.0.0.zip
 ```
 
 Windows PowerShell 核对命令 / Verification command:
